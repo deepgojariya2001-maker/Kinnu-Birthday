@@ -16,9 +16,11 @@ body{background:var(--cream);font-family:'Montserrat',sans-serif;overflow-x:hidd
 .petal{position:fixed;pointer-events:none;font-size:18px;animation:fall linear infinite;opacity:0;z-index:0;}
 @keyframes fall{0%{transform:translateY(-20px) rotate(0deg);opacity:0.9;}100%{transform:translateY(110vh) rotate(360deg);opacity:0;}}
 
-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:center;gap:2rem;background:rgba(255,249,245,0.92);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--rose-light);}
-nav a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--rose-dark);text-decoration:none;transition:color 0.2s;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:0.75rem 1rem;display:flex;justify-content:center;align-items:center;gap:1.2rem;background:rgba(255,249,245,0.96);backdrop-filter:blur(10px);border-bottom:0.5px solid var(--rose-light);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;white-space:nowrap;flex-wrap:nowrap;}
+nav::-webkit-scrollbar{display:none;}
+nav a{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose-dark);text-decoration:none;transition:color 0.2s;flex-shrink:0;padding:4px 2px;}
 nav a:hover{color:var(--gold);}
+@media(max-width:480px){nav{justify-content:flex-start;}}
 
 .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(160deg,#fff0f3 0%,var(--cream) 50%,#fffbf0 100%);}
 .hero-bg-circle{position:absolute;border-radius:50%;pointer-events:none;}
@@ -35,7 +37,7 @@ nav a:hover{color:var(--gold);}
 @keyframes heartbeat{0%,100%{transform:scale(1);}14%{transform:scale(1.3);}28%{transform:scale(1);}}
 .hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,3vw,1.8rem);font-style:italic;color:var(--rose-dark);opacity:0;animation:fadeUp 1s ease 0.9s forwards;max-width:500px;line-height:1.6;}
 .hero-date{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-top:1.5rem;opacity:0;animation:fadeUp 1s ease 1.2s forwards;}
-.scroll-hint{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeUp 1s ease 2s forwards;}
+.scroll-hint{position:absolute;bottom:2.5rem;left:0;right:0;margin:0 auto;width:fit-content;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadeUp 1s ease 2s forwards;}
 .scroll-hint span{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);}
 .scroll-arrow{width:1px;height:40px;background:linear-gradient(var(--gold),transparent);animation:scrollPulse 1.5s ease-in-out infinite;}
 @keyframes scrollPulse{0%,100%{opacity:0.4;}50%{opacity:1;}}
@@ -109,6 +111,39 @@ nav a:hover{color:var(--gold);}
 .final-sub{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-style:italic;color:rgba(255,255,255,0.75);margin-top:1rem;}
 .confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;}
 .conf{position:absolute;width:8px;height:8px;opacity:0;}
+
+/* ── MOBILE ── */
+@media(max-width:600px){
+  .hero-content{padding:5rem 1.2rem 2rem;}
+  .hero-name{font-size:clamp(3.2rem,18vw,5rem);}
+  .hero-sub{font-size:1.2rem;padding:0 0.5rem;}
+  .hr-line{width:50px;}
+
+  .section{padding:3.5rem 1.2rem;}
+
+  .love-letter-bg{padding:2rem 1.2rem;}
+  .love-quote{font-size:1.1rem;}
+  .love-quote .ql{font-size:2.8rem;vertical-align:-0.9rem;}
+
+  .cakes-row{gap:1rem;}
+  .cake-svg{width:110px;height:auto;}
+
+  .memories-grid{grid-template-columns:1fr;}
+  .memory-card:hover{transform:none;}
+
+  .gallery-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .gallery-item:hover{transform:none;}
+
+  .wishes-list{gap:1.8rem;}
+  .wish-text{font-size:1.1rem;}
+  .wish-number{width:46px;height:46px;font-size:1.1rem;flex-shrink:0;}
+
+  .final-section{padding:4rem 1.2rem;}
+
+  .lightbox{padding:1rem;}
+  .lightbox img{max-width:95vw;max-height:80vh;}
+  .lightbox-close{top:0.8rem;right:1rem;font-size:2.2rem;}
+}
 </style>
 </head>
 <body>
